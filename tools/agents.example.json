@@ -1,0 +1,28 @@
+{
+  "hub_url": "https://YOUR-ENGINE.up.railway.app",
+  "shared": ["clients", "shared"],
+  "agents": {
+    "ceo": {
+      "instructions": "Agents/ceo/ceo.md",
+      "names": ["מני"],
+      "tools": ["ask_agents"],
+      "shared_write": true,
+      "model": "claude-sonnet-5-6"
+    },
+    "quotes": {
+      "instructions": "Agents/quotes/role.md",
+      "names": ["דנה"],
+      "tools": [],
+      "shared_write": false,
+      "model": "claude-haiku-5-5"
+    },
+    "morning-report": {
+      "instructions": "Agents/morning-report/role.md",
+      "names": ["בוקר"],
+      "tools": ["web_search"],
+      "shared_write": false,
+      "model": "claude-haiku-5-5",
+      "schedule": { "at": "08:30", "message": "הכן את דוח הבוקר", "notify": "" }
+    }
+  }
+}
